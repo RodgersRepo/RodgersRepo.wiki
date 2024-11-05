@@ -15,4 +15,4 @@ I tried coping a CUCM rwb file renaming it **Bellcore-dr1** with and without the
 
 **Bellcore-dr1** appears as a ringtone but only if I use **Bellcore-dr1.rwd** as the filename in Ringlist-wb.xml. Rang the hunt number butt get the default ringtone. Then i read the following site [USECALLMANAGER](https://usecallmanager.nz/ring-list-xml.html). Says that **Bellcore-dr1** is shorthand for "play the default ringtone...". 
 
-Only way to do this then is a lau script.
+Only way to do this then is a lau script. There is some talk that Alert-Info is not supported on v11 of CUCM (CSCvq60121) or maybe used in a different fashion. The [Technology or Die](http://technologyordie.com/cucm-sip-normalization-and-transparency-scripting-example) folks have done some interesting SIP normalisation to achieve coll ringtone changes acording to Alrt-Info. A great place to start.
