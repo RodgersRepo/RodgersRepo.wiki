@@ -15,3 +15,49 @@ I tried coping a CUCM rwb file renaming it **Bellcore-dr1** with and without the
 **Bellcore-dr1** appears as a ringtone but only if I use **Bellcore-dr1.rwd** as the filename in Ringlist-wb.xml. Rang the hunt number butt get the default ringtone. Then i read the following site [USECALLMANAGER](https://usecallmanager.nz/ring-list-xml.html). Says that **Bellcore-dr1** is shorthand for "play the default ringtone...". 
 
 Only way to do this then is a lau script. There is some talk that Alert-Info is not supported on v11 of CUCM (CSCvq60121) or maybe used in a different fashion. The [Technology or Die](http://technologyordie.com/cucm-sip-normalization-and-transparency-scripting-example) folks have done some interesting SIP normalisation to achieve coll ringtone changes acording to Alrt-Info. A great place to start.
+
+With that in mind here is the lau script for changing the ringer to the Precedence-Ring ringtone. I couldn't work out how to use any other ring tone except Flashonly-Ring which as the name surgests mutes the ringing.
+This has underone limited testing with a single 8865 in a lab enviroment. It all feels a bit "lagacy" to me so I seriously doubt this would work on endpoints such as Room and Desk registered to CUCM. Apply this script to the SIP profile for the phone in CUCM the full process is below.
+1. Log into CUCM administartion.
+2. Navigate to **Device->Device Settings->SIP Normalisation Script**.
+3. From here either **Add New** or copy an existing script.
+4. Paste the script into the **Content** text field, copy all the other fields from an existing Cisco script except the name and description text boxes.
+5. **Save**.
+
+Now navigate to **Device->Device Settings->SIP Profile**
+1. Copy the Standard SIP Profile.
+2. Give the copy a new name and description.
+3. Scroll down to **Normalization Script** group box.
+4. In the drop down list select the script from step 4 above.
+5. **Save** then **Apply**.
+
+Now navigate to **Device->Phone**
+1. Click on the device name of the phone to apply the script to.
+2. Scroll down to** Protocol Specific Information**.
+3. In the **SIP Profile** drop down box select the profile from step 2 above.
+4. **Save** then **Apply**.
+
+If you wanted to deploy this to a bunch of phones look into using **Bulk Administration**.
+Here is the script.
+```sh
+--------------------------------------------------------------------------
+-- Taken from
+-- http://technologyordie.com/cucm-sip-normalization-and-transparency-scripting-example
+-- trying to change the ringtone for Hunt calls
+---------------------------------------------------------------------------
+M = {}
+function changeHuntRingTone(msg)
+  local call = msg:getHeader("Call-Info")
+  if call then
+    local huntPilotUri = string.find(call, "huntpiloturi")
+    if huntPilotUri then
+      local alert = msg:getHeader("Alert-Info")
+      msg:modifyHeader("Alert-Info", "< file://Precedence-Ring/>")
+    end
+  end
+end
+
+M.outbound_INVITE = changeHuntRingTone
+
+return M
+```
