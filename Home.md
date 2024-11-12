@@ -41,7 +41,7 @@ If you wanted to deploy this to a bunch of phones look into using **Bulk Adminis
 Here is the script.
 ```sh
 --------------------------------------------------------------------------
--- Taken from
+-- Adapted from
 -- http://technologyordie.com/cucm-sip-normalization-and-transparency-scripting-example
 -- trying to change the ringtone for Hunt calls
 ---------------------------------------------------------------------------
