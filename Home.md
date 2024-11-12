@@ -16,7 +16,7 @@ I tried copying a CUCM rwb file renaming it **Bellcore-dr1** with and without th
 
 Only way to do this (that I can think of) is a lau script. There is some talk that Alert-Info is not supported on v11 of CUCM (CSCvq60121) or maybe used in a different fashion. The [Technology or Die](http://technologyordie.com/cucm-sip-normalization-and-transparency-scripting-example) folks have done some interesting SIP normalisation to achieve ringtone changes acording to Alert-Info. A great place to start.
 
-With that in mind here is the lau script for changing the ringer to the **Precedence-Ring** ringtone. I couldn't work out how to use any other ring tone except **Flashonly-Ring** which as the name surgests mutes the ringing.
+With that in mind here is the lau script for changing the ringer to the **Precedence-Ring** ringtone. I couldn't work out how to use any other ring tone except **Flashonly-Ring** which as the name surgests mutes the ringing. See the excelent [USECALLMANAGER](https://usecallmanager.nz/ring-list-xml.html) for an explanation of these.
 This has undergone limited testing with a single 8865 in a lab enviroment. It all feels a bit "legacy" to me, I seriously doubt this would work on endpoints such as Room and Desk registered to CUCM. Apply this script to the SIP profile for the phone in CUCM, the full process is below.
 1. Log into CUCM administartion.
 2. Navigate to **Device->Device Settings->SIP Normalisation Script**.
