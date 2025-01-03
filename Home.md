@@ -69,7 +69,9 @@ systemtools selectsw image2 ## To view images dont put image2 on the end
 ```
 As SSH was working carried out the following xcommand to set the admin password.
 ```sh
-xcommand usermanagement user passphrase set newpasshrase: "Password123456" username: admin yourpassphrase:""
+xCommand UserManagement User Passphrase Set NewPassphrase: "Password123" Username: admin YourPassphrase: ""
 ```
 
 The speech marks after **yourpassphase** are neede for this command to work. I can now browse to the room kit. Phew!! Must remeber to set the admin password before upgrading!!
+
+As always the Room OS XAPI site is invaluable for command line [stuff](https://roomos.cisco.com/xapi/Command.UserManagement.User.Passphrase.Set/?search=username)
