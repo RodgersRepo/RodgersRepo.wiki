@@ -61,3 +61,15 @@ M.outbound_INVITE = changeHuntRingTone
 
 return M
 ```
+## Upgrading a room kit to Room OS 11.14.5.0
+Had an old 2018 Room kit on CE 9.4. Registered it to CUCM and updated to ce9.14 all OK. Decided to try step upgrade both the 9.15.6 and 10.19.5. Both of these disabled the web interface for the Room Kit. Found that I needed to apply a password for admin before the upgrade.
+SSH worked with no password but switching versions back didn't copy the password to new image.
+```sh
+systemtools selectsw image2 ## To view images dont put image2 on the end
+```
+As SSH was working carried out the following xcommand to set the admin password.
+```sh
+xcommand usermanagement user passphrase set newpasshrase: "Password123456" username: admin yourpassphrase:""
+```
+
+The speech marks after **yourpassphase** are neede for this command to work. I can now browse to the room kit. Phew!! Must remeber to set the admin password before upgrading!!
