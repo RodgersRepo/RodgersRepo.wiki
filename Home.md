@@ -70,22 +70,34 @@ Somthing I struggled with from the developer guide. If you want to change atribu
 Comparing a wire shark SIP trace to the text in the guide helped me get this.
 
 For requests
+
 <direction>_<method>
+
 example **outbound_INVITE**
+
 Thats easy to understand, no need to look in the wireshark trace
 
 For responses
+
 <direction>_<response code>_<method>
+
 example **outbound_200_UPDATE**
 
+
 Have a look in a wirshark trace, scroll down to this line in the 200 OK responding to an UPDATE
+
 Status-Line: SIP/2.0 200 OK
+
 Satus-Code: 200 <-- Here is the <response code> for your outbound line
 
 Scroll down a bit more
+
 CSeq: 763470666 UPDATE
+
 Sequence Number: 763470666
+
 Method: UPDATE <-- Here is the <method> for your outbound line. Took me days to figure that out!!
+
 
 ## Upgrading a room kit to Room OS 11.14.5.0
 Had an old 2018 Room kit on CE 9.4. Registered it to CUCM and updated to ce9.14 all OK. Decided to try step upgrade both the 9.15.6 and 10.19.5. Both of these disabled the web interface for the Room Kit. Found that I needed to apply a password for admin before the upgrade.
