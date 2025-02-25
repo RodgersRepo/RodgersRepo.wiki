@@ -89,7 +89,7 @@ Have a look in a wirshark trace, scroll down to this line in the 200 OK respondi
 
 Status-Line: SIP/2.0 200 OK
 
-Satus-Code: 200 <-- Here is the <response code> for your outbound line
+Satus-Code: 200 <-- Here is the response code for your outbound line
 
 Scroll down a bit more
 
@@ -97,7 +97,7 @@ CSeq: 763470666 UPDATE
 
 Sequence Number: 763470666
 
-Method: UPDATE <-- Here is the <method> for your outbound line. Took me days to figure that out!!
+Method: UPDATE <-- Here is the method for your outbound line. Took me days to figure that out!!
 
 
 ## Upgrading a room kit to Room OS 11.14.5.0
