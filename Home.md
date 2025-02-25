@@ -66,12 +66,13 @@ Great Lua resource on [YouTube](https://www.youtube.com/watch?v=hVZwumR2Iic)
 The SIP Normalisation developer guide is [here](https://d1nmyq4gcgsfi5.cloudfront.net/fileMedia/7e805b95-8bd1-46ea-a759-89797326f58b/9.1(1)_developer_guide_for_sip_transparency_and_normalization.pdf)
 
 Somthing I struggled with from the developer guide. If you want to change atributes in the message handlers important to understand which ones you are targeting or hings might not happen as you expect. For example I thought **outbound_UPDATE** would change stuff in **outbound_200_UPDATE**. It dosn't!
+The outher thing is **outbound **is CUCM -> Phone/CUBE/etc **inbound** is Phone/CUBE/etc -> CUCM
 
 Comparing a wire shark SIP trace to the text in the guide helped me get this.
 
 For requests
 
-<direction>_<method>
+direction_method
 
 example **outbound_INVITE**
 
@@ -79,7 +80,7 @@ Thats easy to understand, no need to look in the wireshark trace
 
 For responses
 
-<direction>_<response code>_<method>
+direction_response code_method
 
 example **outbound_200_UPDATE**
 
