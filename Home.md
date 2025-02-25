@@ -62,7 +62,30 @@ M.outbound_INVITE = changeHuntRingTone
 return M
 ```
 Great Lua resource on [YouTube](https://www.youtube.com/watch?v=hVZwumR2Iic)
+
 The SIP Normalisation developer guide is [here](https://d1nmyq4gcgsfi5.cloudfront.net/fileMedia/7e805b95-8bd1-46ea-a759-89797326f58b/9.1(1)_developer_guide_for_sip_transparency_and_normalization.pdf)
+
+Somthing I struggled with from the developer guide. If you want to change atributes in the message handlers important to understand which ones you are targeting or hings might not happen as you expect. For example I thought **outbound_UPDATE** would change stuff in **outbound_200_UPDATE**. It dosn't!
+
+Comparing a wire shark SIP trace to the text in the guide helped me get this.
+
+For requests
+<direction>_<method>
+example **outbound_INVITE**
+Thats easy to understand, no need to look in the wireshark trace
+
+For responses
+<direction>_<response code>_<method>
+example **outbound_200_UPDATE**
+
+Have a look in a wirshark trace, scroll down to this line in the 200 OK responding to an UPDATE
+Status-Line: SIP/2.0 200 OK
+Satus-Code: 200 <-- Here is the <response code> for your outbound line
+
+Scroll down a bit more
+CSeq: 763470666 UPDATE
+Sequence Number: 763470666
+Method: UPDATE <-- Here is the <method> for your outbound line. Took me days to figure that out!!
 
 ## Upgrading a room kit to Room OS 11.14.5.0
 Had an old 2018 Room kit on CE 9.4. Registered it to CUCM and updated to ce9.14 all OK. Decided to try step upgrade both the 9.15.6 and 10.19.5. Both of these disabled the web interface for the Room Kit. Found that I needed to apply a password for admin before the upgrade.
