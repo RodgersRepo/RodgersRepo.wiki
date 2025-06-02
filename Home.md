@@ -141,7 +141,7 @@ After assigning the application pool, you may need to restart it. Right-click th
 
 ----
 
-## CUCM v12 Ringtones and Hunt groups
+# CUCM v12 Ringtones and Hunt groups
 
 Saw some interesting posts about changing the ringtone when a hunt call is placed. Did a real time trace from RTMT and see this in the Call-Info section of the SIP trace.
 ```sh
@@ -241,7 +241,7 @@ Sequence Number: 763470666
 Method: UPDATE <-- Here is the method for your outbound line. Took me days to figure that out!!
 
 
-## Upgrading a room kit to Room OS 11.14.5.0
+# Upgrading a room kit to Room OS 11.14.5.0
 Had an old 2018 Room kit on CE 9.4. Registered it to CUCM and updated to ce9.14 all OK. Decided to try step upgrade both the 9.15.6 and 10.19.5. Both of these disabled the web interface for the Room Kit. Found that I needed to apply a password for admin before the upgrade.
 SSH worked with no password but switching versions back didn't copy the password to new image.
 ```sh
