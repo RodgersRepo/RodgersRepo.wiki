@@ -1,4 +1,145 @@
 ![headerimage](https://github.com/user-attachments/assets/72cee24f-7182-4e79-a5fd-7430815eb99a)
+# Quick start guide for creating dot net webapps with VSCODE 
+
+List all the templates from the VsCode terminal prompt.
+```sh
+>dotnet new -l 
+```
+To start a new minimal web app (no wwwroot folder)
+Create a new folder here `C:\Users\USER1\Documents\VSCode`
+open vscode navigate to `file->open folder`. Open your new file
+open the vscode terminal `View-> Terminal`.
+
+```sh
+>dotnet new create web
+```
+
+Add a package
+```sh
+>dotnet add package Serilog
+```
+To execute web app and specife the port. If you dont specifie the port vscode applys this for you.
+```sh
+>dotnet run --urls "http://192.168.1.221:5173"
+```
+
+Publish to a folder for realeasing to IIS.
+```sh
+>dotnet publish -c Release -o ./publish
+```
+If this is a command line dot net app publish like this. Bear in mind VsCode produces hugh executeables even when you do this. Think I am doing it wrong.
+
+Use your sln solutions file
+```sh
+>dotnet publish appname.sln -c Release -r win-x64 --self-contained
+```
+The exe is hugh mind. Find it in your publish folder. The publish command is now.
+```sh
+>dotnet publish CertFactory.sln -c Release -r win-x64
+```
+puting this in your csproj file publiheses a single exe and pdb file. The pdb is run time debuging database and is not needed
+```sh
+<PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net7.0</TargetFramework>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishTrimmed>true</PublishTrimmed>
+    <PublishReadyToRun>true</PublishReadyToRun>
+</PropertyGroup>
+```
+Deploy to IIS (remember any static files must be manually included in your csproj file, like this)
+```sh
+<ItemGroup>
+    <!--addition packages you might be using. Think this gets auto populated-->
+    <PackageReference Include="Serilog" Version="4.2.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+    <!--Files to include when publishing this application. Must be done manually-->
+    <Content Include="index.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="creds.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="logging.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <!--Folders to include when publishing this application-->
+    <!--plus everything in that folder. <None> as in dont compile folder contents just copy-->
+    <None Include="private\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+```
+Download and install .NET Core bundle onto the IIS server that you intend to deploy this app to from Microsoft:
+
+Run the dot net core bundle installer on the IIS server
+Restart the server or execute `net stop was /y` followed by `net start w3svc`
+On the IIS server, create a folder to contain the app's published folders and files called 'myapp'. In a following step, the folder's path is provided to IIS as the physical path to the app. For more information on an app's deployment folder and file layout, see ASP.NET Core directory structure
+In IIS Manager, open the server's node in the Connections panel. Right-click the Sites/default web site folder. Select `Add Application` from the contextual menu
+Provide a Site alias and set the Physical path to the app's deployment folder that you created. Keep the Application Pool at the default. Create the application by selecting OK
+From the VSCode terminal publish the app to a folder. If the code is already compiled skip this command
+```sh
+>dotnet publish --configuration Release
+```
+Move the contents of the bin/Release/{TARGET FRAMEWORK}/publish folder to the IIS site folder on the server, which is the site's Physical path in IIS Manager
+Test by browsing to the site
+
+```sh
+>dotnet publish -c Release -o ./publish
+```
+Reading the IIS log files
+
+
+1. **Enable stdout logging**:
+   - In your `web.config` file, set the `stdoutLogEnabled` attribute to `true` and specify the `stdoutLogFile` path. For example:
+     ```xml
+     <aspNetCore processPath="dotnet" arguments=".\MyApp.dll" stdoutLogEnabled="true" stdoutLogFile=".\logs\stdout" hostingModel="inprocess">
+     </aspNetCore>
+     ```
+   - Ensure the specified path exists and the IIS AppPool user has write permissions to this directory[1](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/logging-and-diagnostics?view=aspnetcore-9.0).
+
+2. **View the logs**:
+   - The logs will be written to the specified `stdoutLogFile` path with a timestamp and process ID appended to the filename. For example, `stdout_20241228_1234.log`.
+   - You can open these log files using any text editor to view the console messages.
+
+3. **Event Viewer**:
+   - If `stdoutLogEnabled` is set to `false`, startup errors are captured and emitted to the Windows Event Viewer up to 30 KB. You can access the Event Viewer by typing `eventvwr` in the Run dialog or searching for it in the Start menu[2](https://learn.microsoft.com/en-us/previous-versions/iis/6.0-sdk/ms524984%28v=vs.90%29).
+
+For routine logging, it's recommended to use a logging library like Serilog or NLog, which provides more control over log file size and rotation[1](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/logging-and-diagnostics?view=aspnetcore-9.0).
+Powershell one liner for counting the lines in your code minus blank lines and comments
+```sh
+Counts lines, excludes blank lines and comments
+(Get-Content .\Program.cs | Where-Object { $_ -notmatch "^\s*$" -and $_ -notmatch "^\s*//" }).Count
+```
+**Set up an IIS application pool for your app**
+Open IIS Manager:
+
+Press `Windows + R`, type `inetmgr`, and press `Enter`. This opens the Internet Information Services (IIS) Manager.
+Add a New Application Pool:
+
+In the Connections pane, expand the server node and click on Application Pools.
+In the Actions pane on the right, click Add Application Pool.
+Configure the Application Pool:
+
+Name: Enter a name for your application pool.
+.NET CLR Version: Select the appropriate .NET CLR version. For .NET Core or .NET 5+, choose No Managed Code.
+Managed Pipeline Mode: Choose Integrated for most modern applications. Use Classic only if you have specific compatibility requirements.
+Set Advanced Settings (Optional):
+
+After creating the application pool, you can configure additional settings by right-clicking the application pool and selecting Advanced Settings. Here, you can adjust settings like Idle Time-out, Recycling, and CPU Usage limits.
+Assign the Application Pool to Your Web App:
+
+In the Connections pane, expand the Sites node and select your web application.
+In the Actions pane, click Advanced Settings.
+Under the General section, find the Application Pool setting and click the ... button.
+Select the application pool you created and click OK.
+Restart the Application Pool:
+
+After assigning the application pool, you may need to restart it. Right-click the application pool and select Recycle or Stop and then Start
+
+----
 
 ## CUCM v12 Ringtones and Hunt groups
 
